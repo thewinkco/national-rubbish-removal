@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Mascot } from "@/components/Mascot";
 import Link from "next/link";
 import { ArrowRight, CurrencyCircleDollar, MapTrifold, Phone, Recycle, ShieldCheck } from "@phosphor-icons/react/ssr";
-import { GOOGLE_RATING, REVIEWS, SITE } from "@/content/site";
+import { GOOGLE_RATING, REVIEWS, SITE, formatPrice, quoteFor } from "@/content/site";
 import { GENERAL_FAQS } from "@/content/faqs";
 import { JsonLd } from "@/components/JsonLd";
 import { CallLink, WhatsAppLink } from "@/components/ContactLinks";
@@ -27,8 +27,7 @@ import { pageMetadata } from "@/lib/meta";
 import { faqSchema, graph, webPageSchema } from "@/lib/schema";
 
 const TITLE = "Rubbish Removal Sydney | Same Day, We Lift | NRR";
-const DESCRIPTION =
-  "Same day rubbish removal across Sydney. We lift, load & sweep up. Fixed price before we start, no hidden fees, up to 95% recycled. Call 0489 043 888.";
+const DESCRIPTION = `Same day rubbish removal across Sydney from ${formatPrice(quoteFor("residential-rubbish-removal", "single").low)}. We lift, load & sweep up. Fixed price before we start, rated ${GOOGLE_RATING.score}★ on Google. Call 0489 043 888.`;
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/" });
 

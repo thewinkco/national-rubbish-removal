@@ -1,5 +1,13 @@
-import type { CategoryId, JobType, VolumeId } from "./site";
+import { formatPrice, quoteFor, type CategoryId, type JobType, type VolumeId } from "./site";
 import type { Faq } from "./faqs";
+
+// Prices used in titles, descriptions and FAQs below. Read from the price list in site.ts so they never go stale.
+const from = (job: JobType, volume: VolumeId) => formatPrice(quoteFor(job, volume).low);
+const MIN = from("residential-rubbish-removal", "single");
+const GREEN_1 = from("green-waste-removal", "1");
+const GREEN_4 = from("green-waste-removal", "4");
+const GREEN_8 = from("green-waste-removal", "8");
+const BUILDER_2 = from("construction-rubbish-removal", "2");
 
 export type Category = {
   id: CategoryId;
@@ -102,10 +110,9 @@ export const SERVICES: Service[] = [
     imageAlt: "NRR crew loading branches and garden clippings onto the truck for green waste removal in Sydney",
     name: "Green Waste Removal",
     category: "residential-rubbish-removal",
-    h1: "Green Waste Removal Sydney",
-    title: "Green Waste Removal Sydney | Garden Waste Gone Today",
-    description:
-      "Green waste removal in Sydney: branches, clippings, palm fronds & garden waste loaded and taken today. Upfront price. Call 0489 043 888.",
+    h1: "Green Waste & Garden Rubbish Removal Sydney",
+    title: `Green Waste & Garden Rubbish Removal Sydney | From ${GREEN_1}`,
+    description: `Green waste and garden rubbish removal across Sydney from ${GREEN_1}. Branches, palm fronds & clippings loaded for you, same day available. Call 0489 043 888.`,
     summary: "Collection of garden clippings, branches, leaves, and lawn waste from residential properties.",
     hook: "Your green bin fills up in ten minutes. The pile in the backyard took ten weekends. We take the whole lot in one visit.",
     pains: [
@@ -114,6 +121,28 @@ export const SERVICES: Service[] = [
       "You want the garden finished, not a heap rotting by the fence.",
     ],
     takes: ["Branches & tree limbs", "Hedge & lawn clippings", "Palm fronds", "Leaves & garden prunings", "Old pot plants & planters", "Garden furniture & edging"],
+    faqs: [
+      {
+        q: "How much does green waste removal cost in Sydney?",
+        a: `Clean green waste starts at ${GREEN_1} for 1 m³, ${GREEN_4} for half a truck (4 m³) and ${GREEN_8} for a full 8 m³ truck. Loading, transport and tip fees are included. Use the estimator above or send a photo for a fixed price.`,
+      },
+      {
+        q: "Is garden rubbish cheaper than general rubbish?",
+        a: "Yes. Clean garden waste is recycled into mulch and compost, so it costs less to tip than mixed household rubbish. If the pile also has furniture, bags or building waste in it, it is priced as a mixed load, so keep green waste separate where you can.",
+      },
+      {
+        q: "Do I need to bag or bundle the green waste?",
+        a: "No. Unlike most council garden pickups, we don't need it bagged, bundled or cut to length. Just tell us where the pile is and we load it as it lies, including long branches and palm fronds.",
+      },
+      {
+        q: "Can you take garden waste the same day?",
+        a: "Usually, yes. Book before 1pm and we can often collect the same day, seven days a week.",
+      },
+      {
+        q: "What garden waste can't you take?",
+        a: "We can't accept noxious weeds or garden waste mixed with asbestos, chemicals or other contaminated material. These need a specialist disposal service.",
+      },
+    ],
   },
   {
     slug: "deceased-estate-clearance",
@@ -123,7 +152,7 @@ export const SERVICES: Service[] = [
     name: "Deceased Estate Clearance",
     category: "residential-rubbish-removal",
     h1: "Deceased Estate Clearance Sydney",
-    title: "Deceased Estate Clearance Sydney | Respectful & Careful",
+    title: "Deceased Estate Clearance & Rubbish Removal Sydney",
     description:
       "Respectful deceased estate clearance in Sydney. We clear what you choose, set aside what matters & donate where we can. Call 0489 043 888.",
     summary: "Full clearance of furniture, belongings, and household items following a deceased estate, handled with care and discretion.",
@@ -198,7 +227,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "How much does mattress removal cost?",
-        a: "A single mattress is priced as a single item. Pick \"Single Item\" in the estimator above for your price range, or send a photo for a fixed price. Adding the bed base or a few other items to the same pickup costs little extra.",
+        a: `A single mattress is a minimum pickup: ${MIN}, covering anything up to 1 m³, so the bed base and a few other items can usually go in the same trip at no extra cost. Send a photo for a fixed price.`,
       },
       {
         q: "Will the council take my old mattress?",
@@ -371,10 +400,9 @@ export const SERVICES: Service[] = [
     imageCaption: "Site waste cleared between stages",
     name: "Construction Site Clean Up",
     category: "construction-rubbish-removal",
-    h1: "Construction Site Clean Up Sydney",
-    title: "Construction Site Clean Up Sydney | Between Stages",
-    description:
-      "Construction site clean up in Sydney between stages or at handover. We load the waste, sweep up & leave the site ready. Call 0489 043 888.",
+    h1: "Construction Rubbish Removal & Site Clean Up Sydney",
+    title: "Construction Rubbish Removal & Site Clean Up Sydney",
+    description: `Construction rubbish removal and site clean up in Sydney, from ${BUILDER_2} for 2 m³. We load the builder's waste, sweep up & leave the site ready. Call 0489 043 888.`,
     summary: "General site clean up during and after construction, clearing debris to keep the site safe and accessible.",
     hook: "Handover is in three days and the site looks like a bomb went off. We clear the debris, sweep the slab and leave it ready for the walkthrough.",
     pains: [

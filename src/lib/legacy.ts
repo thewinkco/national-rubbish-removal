@@ -25,6 +25,8 @@ const PRICE_TOKENS: Record<string, string> = {
   "price.household": formatPrice(quoteFor("residential-rubbish-removal", "single").low),
   "price.full": formatPrice(quoteFor("residential-rubbish-removal", "8").low),
   "price.green": formatPrice(quoteFor("green-waste-removal", "1").low),
+  "price.greenhalf": formatPrice(quoteFor("green-waste-removal", "4").low),
+  "price.greenfull": formatPrice(quoteFor("green-waste-removal", "8").low),
   "price.builder": formatPrice(quoteFor("construction-rubbish-removal", "2").low),
   "price.commercial": formatPrice(quoteFor("commercial-rubbish-removal", "2").low),
 };
