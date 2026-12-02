@@ -39,7 +39,10 @@ export const SITE = {
     { label: "Sunday", days: ["Sunday"], opens: "08:00", closes: "21:00", display: "8:00 AM – 9:00 PM" },
   ],
   recycleRate: "95%",
-  gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-T2DRQQ74",
+  // Google Tag Manager containers, loaded side by side on every page and sharing one dataLayer:
+  //   GTM-T2DRQQ74  GA4 G-M1ZDJWT6YY + Google Ads conversions (AW-18398311494). Keep: Ads tracking depends on it.
+  //   GTM-NGJM3MXN  GA4 G-BBZ6F9P7N9.
+  gtmIds: (process.env.NEXT_PUBLIC_GTM_IDS ?? "GTM-T2DRQQ74,GTM-NGJM3MXN").split(",").map((s) => s.trim()).filter(Boolean),
   // GoHighLevel chat widget (GHL → Sites → Chat Widget → Get code).
   chatWidgetId: process.env.NEXT_PUBLIC_GHL_CHAT_WIDGET_ID ?? "6affbce731ba0fcd4f926411",
   // Existing lead pipeline (Google Apps Script → Sheet) and media uploads (Cloudinary unsigned preset).

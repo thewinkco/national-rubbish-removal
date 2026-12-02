@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Newsreader } from "next/font/google";
 import Script from "next/script";
+import { Fragment } from "react";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -38,22 +39,22 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-AU" className={`${geist.variable} ${newsreader.variable}`}>
       <body className="min-h-dvh bg-paper">
-        {SITE.gtmId && (
-          <>
-            <Script id="gtm" strategy="afterInteractive">
-              {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${SITE.gtmId}');`}
+        {SITE.gtmIds.map((id) => (
+          <Fragment key={id}>
+            <Script id={`gtm-${id}`} strategy="afterInteractive">
+              {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');`}
             </Script>
             <noscript>
               <iframe
-                src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`}
+                src={`https://www.googletagmanager.com/ns.html?id=${id}`}
                 height="0"
                 width="0"
                 style={{ display: "none", visibility: "hidden" }}
                 title="Google Tag Manager"
               />
             </noscript>
-          </>
-        )}
+          </Fragment>
+        ))}
         {SITE.chatWidgetId && (
           // GoHighLevel chat widget. Loaded once the page is idle so it doesn't slow the first paint.
           // Its title, intro and prompt text are edited in GHL → Sites → Chat Widget, not here.
