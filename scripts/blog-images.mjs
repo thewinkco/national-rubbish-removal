@@ -13,6 +13,14 @@ const OUT = path.join(SRC, "blog");
 
 // slug -> { cover: source, inline: { "output-name": source } }
 const MAP = {
+  "fridge-disposal-sydney": {
+    // Hermes image generation was unavailable on this run, so all images come from the library
+    cover: "commercial/bulky-item-removal-commercial-sydney.webp",
+    inline: {
+      "scrap-metal-whitegoods-sorted-for-recycling": "construction/scrap-metal-removal-sydney.png",
+      "licensed-recycling-facility-metal-and-timber-bays": "about/rubbish-recycling-facility-sydney.webp",
+    },
+  },
   "end-of-lease-checklist-sydney": {
     // Hermes image generation was unavailable on this run, so all images come from the library
     cover: "home/furniture-removal-crew-carrying-couch-sydney.webp",
