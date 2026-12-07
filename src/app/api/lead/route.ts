@@ -13,6 +13,7 @@
 
 import { randomUUID } from "node:crypto";
 import { SITE } from "@/content/site";
+import { auE164, cleanEmail, cleanName, validateEmail, validateName, validatePhone } from "@/lib/validate";
 
 export const maxDuration = 120;
 
@@ -33,13 +34,15 @@ type Photo = { url: string; name: string; type: "image" | "video" };
 const json = (status: number, body: Record<string, unknown>) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
-// Australian numbers → E.164 so GHL matches existing contacts and can SMS them.
-function auPhone(p: string) {
-  const d = p.replace(/\D/g, "");
-  if (d.startsWith("61")) return `+${d}`;
-  if (d.startsWith("0") && d.length === 10) return `+61${d.slice(1)}`;
-  if (d.length === 9 && d.startsWith("4")) return `+61${d}`;
-  return p;
+// Which paid channel a lead came from: click IDs first (set by the ad platforms), then the utm_source tag.
+function adChannel(a: Record<string, string>) {
+  const src = (a.utm_source ?? "").toLowerCase();
+  if (a.gclid || a.gbraid || a.wbraid || /google|adwords/.test(src)) return "Google Ads";
+  // fbclid alone is added to any Facebook link click, paid or not.
+  if (a.fbclid && !src) return "Facebook";
+  if (/facebook|^fb$|instagram|^ig$|meta/.test(src)) return "Facebook Ads";
+  if (src && /cpc|paid|ppc|ads?$/.test((a.utm_medium ?? "").toLowerCase())) return `${a.utm_source} Ads`;
+  return "";
 }
 
 async function ghl(token: string, method: string, path: string, body?: unknown) {
@@ -74,15 +77,19 @@ export async function POST(request: Request) {
   // Honeypot: bots fill every field.
   if (str("company")) return json(200, { ok: true });
 
-  const name = str("name", 120);
+  // Same checks as the browser forms (src/lib/validate.ts), so a scripted post can't put junk in the CRM.
+  const name = cleanName(str("name", 120));
   const phoneRaw = str("phone", 40);
-  let email = str("email", 200);
+  const email = cleanEmail(str("email", 254));
   const location = str("location", 120);
-  if (!name || phoneRaw.replace(/\D/g, "").length < 8 || !location) {
-    return json(422, { ok: false, error: "Missing name, phone or suburb" });
-  }
-  if (email && !/^\S+@\S+\.\S+$/.test(email)) email = "";
-  const phone = auPhone(phoneRaw);
+  const invalid = {
+    ...(validateName(name) && { name: validateName(name) }),
+    ...(validatePhone(phoneRaw) && { phone: validatePhone(phoneRaw) }),
+    ...(validateEmail(email, str("formName", 40) === "ads_landing") && { email: validateEmail(email, true) }),
+    ...(location.length < 2 && { location: "Missing suburb" }),
+  };
+  if (Object.keys(invalid).length) return json(422, { ok: false, error: "Invalid contact details", fields: invalid });
+  const phone = auE164(phoneRaw);
   const [firstName, ...rest] = name.split(/\s+/);
 
   const services = (Array.isArray(input.services) ? input.services : [])
@@ -100,6 +107,16 @@ export async function POST(request: Request) {
       return [{ url, name: String(o.name ?? "photo").slice(0, 120), type: o.type === "video" ? "video" : "image" } as Photo];
     });
 
+  // Ad attribution captured in the browser (UTM tags and click IDs from the landing URL).
+  const attrIn = (input.attribution && typeof input.attribution === "object" ? input.attribution : {}) as Record<string, unknown>;
+  const attr = Object.fromEntries(
+    ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "fbclid", "landing", "referrer"]
+      .map((k) => [k, String(attrIn[k] ?? "").trim().slice(0, 200)])
+      .filter(([, v]) => v),
+  ) as Record<string, string>;
+  const isLanding = str("formName", 40) === "ads_landing";
+  const channel = adChannel(attr);
+
   // 1. Upsert contact. Tags are added separately because upsert would overwrite existing tags.
   const contact = Object.fromEntries(
     Object.entries({
@@ -110,7 +127,7 @@ export async function POST(request: Request) {
       phone,
       email,
       city: location,
-      source: "Website quote form",
+      source: isLanding ? `Ads landing page${channel ? ` (${channel})` : ""}` : "Website quote form",
     }).filter(([, v]) => v !== ""),
   );
   const up = await ghl(cfg.token, "POST", "/contacts/upsert", contact);
@@ -122,13 +139,19 @@ export async function POST(request: Request) {
 
   // 2. Tags.
   await ghl(cfg.token, "POST", `/contacts/${contactId}/tags`, {
-    tags: [...TAGS, ...services.map((s) => `service: ${s.toLowerCase()}`)],
+    tags: [
+      ...TAGS,
+      ...services.map((s) => `service: ${s.toLowerCase()}`),
+      ...(isLanding ? ["ads-landing-lead"] : []),
+      ...(channel ? [`channel: ${channel.toLowerCase()}`] : []),
+      ...(attr.utm_campaign ? [`campaign: ${attr.utm_campaign.toLowerCase().slice(0, 60)}`] : []),
+    ],
   });
 
   // 3. Note with everything the crew needs to quote.
   const preferred = `${str("preferredDate", 20)} ${str("preferredTime", 40)}`.trim();
   const lines = [
-    "Website quote request",
+    isLanding ? "Ads landing page quote request" : "Website quote request",
     `Service: ${services.length ? services.join(", ") : "—"}`,
     `Load size: ${str("size", 60) || "—"}`,
     `Online estimate: ${str("estimate", 60) || "—"}`,
@@ -137,6 +160,9 @@ export async function POST(request: Request) {
     `Message: ${str("message", 2000) || "—"}`,
     `Page: ${str("page", 200)}`,
   ];
+  if (channel || Object.keys(attr).some((k) => k !== "landing" && k !== "referrer")) {
+    lines.push("", `Ad source: ${channel || "—"}`, ...Object.entries(attr).map(([k, v]) => `${k}: ${v}`));
+  }
   if (photos.length) lines.push("", "Photos/videos:", ...photos.map((p) => p.url));
   await ghl(cfg.token, "POST", `/contacts/${contactId}/notes`, { body: lines.join("\n") });
 
@@ -191,7 +217,8 @@ export async function POST(request: Request) {
         contactId,
         name: `${name} – ${services.length ? services.join(", ") : "Rubbish removal"} (${location})`,
         status: "open",
-        source: OPPORTUNITY_SOURCE,
+        // "Website" for organic form leads (as agreed), the ad platform for paid clicks, so ad leads can be filtered.
+        source: channel || OPPORTUNITY_SOURCE,
         ...(value > 0 && { monetaryValue: value }),
       });
       if (opp.ok) opportunity = "created";

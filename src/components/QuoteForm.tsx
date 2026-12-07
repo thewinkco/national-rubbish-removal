@@ -10,6 +10,8 @@ import { JOB_TYPES, VOLUMES, SITE, quoteFor, formatQuote, type JobType, type Vol
 // The form asks for a rough amount; the price uses the nearest size priced for the chosen job type.
 const FORM_VOLUMES = VOLUMES.filter((v) => ["single", "1", "2", "4", "6", "8"].includes(v.id));
 import { track } from "@/lib/track";
+import { captureAttribution, sendLead } from "@/lib/lead";
+import { cleanEmail, cleanName, validateEmail, validateName, validatePhone } from "@/lib/validate";
 import { ESTIMATE_EVENT, type EstimateDetail } from "./QuoteEstimator";
 import { CallLink } from "./ContactLinks";
 import { useScrollToElement } from "./motion/SmoothScroll";
@@ -52,6 +54,7 @@ export function QuoteForm({ defaultService, heading = "Get your fixed price", co
 
   useEffect(() => {
     setToday(sydneyToday());
+    captureAttribution();
     const params = new URLSearchParams(window.location.search);
     const qService = params.get("service") as JobType | null;
     const qSize = params.get("size") as VolumeId | null;
@@ -122,11 +125,16 @@ export function QuoteForm({ defaultService, heading = "Get your fixed price", co
       message: get("message"),
     };
 
+    data.name = cleanName(data.name);
+    data.email = cleanEmail(data.email);
     const errs: Record<string, string> = {};
-    if (!data.name) errs.name = "What should we call you?";
-    if (data.phone.replace(/\D/g, "").length < 8) errs.phone = "We need a phone number to confirm your pickup.";
-    if (data.email && !/^\S+@\S+\.\S+$/.test(data.email)) errs.email = "That email doesn't look right.";
-    if (!data.location) errs.location = "Which suburb are we coming to?";
+    const nameErr = validateName(data.name);
+    const phoneErr = validatePhone(data.phone);
+    const emailErr = validateEmail(data.email); // optional on this form, but checked when given
+    if (nameErr) errs.name = nameErr;
+    if (phoneErr) errs.phone = phoneErr;
+    if (emailErr) errs.email = emailErr;
+    if (data.location.length < 2) errs.location = "Which suburb are we coming to?";
     setErrors(errs);
     if (Object.keys(errs).length) return;
 
@@ -144,23 +152,7 @@ export function QuoteForm({ defaultService, heading = "Get your fixed price", co
 
     try {
       // Google Sheet (existing backup) and GoHighLevel run side by side; either landing counts as success.
-      const [sheet, crm] = await Promise.allSettled([
-        fetch(SITE.leadEndpoint, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=UTF-8" },
-          body: JSON.stringify(payload),
-        }),
-        fetch(SITE.crmEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...payload, company: get("company") }),
-          keepalive: true,
-        }).then((r) => {
-          if (!r.ok) throw new Error(`CRM ${r.status}`);
-        }),
-      ]);
-      if (sheet.status === "rejected" && crm.status === "rejected") throw new Error("Lead not delivered");
+      await sendLead({ ...payload, formName: "quote_form", attribution: captureAttribution() }, get("company"));
       track("quote_form_submit", { form_name: "quote_form", services: services.join(","), size: sizeLabel, page: pathname });
       setStatus("success");
       scrollTo(root.current);
