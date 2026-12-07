@@ -217,7 +217,7 @@ export function LeadCaptureForm({ formName = "ads_landing" }: { formName?: strin
         </div>
         <div>
           <label htmlFor="lc-email" className="sr-only">Email</label>
-          <input id="lc-email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} placeholder="Email, for your written quote" className="field" {...fieldProps("email")} />
+          <input id="lc-email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} placeholder="Email" className="field" {...fieldProps("email")} />
           {fieldError("email")}
         </div>
         <div>
