@@ -13,6 +13,14 @@ const OUT = path.join(SRC, "blog");
 
 // slug -> { cover: source, inline: { "output-name": source } }
 const MAP = {
+  "christmas-clean-up-rubbish-removal": {
+    // Hermes image generation not used on this run, so all images come from the library
+    cover: "home/same-day-rubbish-removal-sydney-truck.webp",
+    inline: {
+      "garage-clear-out-before-and-after-christmas": "residential/garage-clean-out-before-after.webp",
+      "crew-carrying-old-furniture-out-before-christmas": "residential/furniture-removal-sydney.webp",
+    },
+  },
   "fridge-disposal-sydney": {
     // Hermes image generation was unavailable on this run, so all images come from the library
     cover: "commercial/bulky-item-removal-commercial-sydney.webp",
