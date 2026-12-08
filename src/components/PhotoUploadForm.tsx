@@ -26,10 +26,14 @@ export function PhotoUploadForm({ email }: { email: string }) {
   const askEmail = !email || !!validateEmail(email);
   const [typedEmail, setTypedEmail] = useState("");
   const [emailError, setEmailError] = useState("");
+  const [dragging, setDragging] = useState(false);
 
   const onFiles = async (files: FileList | null) => {
     if (!files?.length) return;
-    const list = Array.from(files).slice(0, Math.max(MAX_PHOTOS - photos.length, 0));
+    // Dropped files skip the picker's accept filter, so check the type here.
+    const media = Array.from(files).filter((f) => /^(image|video)\//.test(f.type));
+    if (!media.length) return setError("Please add photos or videos only.");
+    const list = media.slice(0, Math.max(MAX_PHOTOS - photos.length, 0));
     if (!list.length) return setError(`You can send up to ${MAX_PHOTOS} photos.`);
     setError("");
     setUploading(list.length);
@@ -99,10 +103,28 @@ export function PhotoUploadForm({ email }: { email: string }) {
           <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />
 
           <div>
-            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line px-4 py-10 text-center hover:border-brand focus-within:border-brand">
+            <label
+              onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; if (!dragging) setDragging(true); }}
+              onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false); }}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragging(false);
+                if (!uploading) onFiles(e.dataTransfer.files);
+              }}
+              className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-4 py-10 text-center transition hover:border-brand focus-within:border-brand ${dragging ? "border-brand bg-brand-50" : "border-line"}`}
+            >
               {uploading ? <CircleNotch className="h-8 w-8 animate-spin text-brand" aria-hidden /> : <Camera className="h-8 w-8 text-brand" aria-hidden />}
               <span className="text-[16px] font-bold text-ink-800">
-                {uploading ? `Uploading ${uploading} file${uploading === 1 ? "" : "s"}…` : photos.length ? "Add more photos" : "Tap to add photos"}
+                {uploading ? (
+                  `Uploading ${uploading} file${uploading === 1 ? "" : "s"}…`
+                ) : dragging ? (
+                  "Drop your photos here"
+                ) : (
+                  <>
+                    <span className="sm:hidden">{photos.length ? "Add more photos" : "Tap to add photos"}</span>
+                    <span className="hidden sm:inline">{photos.length ? "Add more: click or drag photos here" : "Click to add or drag photos here"}</span>
+                  </>
+                )}
               </span>
               <span className="text-sm text-muted">Photos or short videos, up to {MAX_PHOTOS}</span>
               <input
