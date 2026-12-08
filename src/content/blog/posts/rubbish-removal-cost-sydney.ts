@@ -125,7 +125,7 @@ export const post: BlogPost = {
       type: "steps",
       items: [
         "Take two or three photos of everything that's going, with something for scale (a door, a car).",
-        "Send them on [WhatsApp](https://wa.me/61418665429) or through the [quote form](/contact#quote-form), with your suburb and any stairs or tricky access.",
+        "Send them on [WhatsApp](https://wa.me/61489043888) or through the [quote form](/contact#quote-form), with your suburb and any stairs or tricky access.",
         "Get a fixed price back, usually the same day.",
         "Say yes and pick a time. Same day pickup is usually available if you book before 1pm.",
       ],

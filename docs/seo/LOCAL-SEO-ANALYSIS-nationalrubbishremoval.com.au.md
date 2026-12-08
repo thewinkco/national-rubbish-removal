@@ -51,7 +51,7 @@ Checked 24 November 2026 against the live site, Google-style web search, Bing, d
 
 - Page and schema match exactly.
 - The ABN entity's postcode (2216, Rockdale area) differs from the site's 2200. That's normal if the company's registered address isn't the depot, but **confirm this ABN is yours** before showing it on the site.
-- A second phone (WhatsApp 0418 665 429) appears on the site. Never use it in directory listings: one phone number everywhere.
+- WhatsApp now uses the main number (0489 043 888), so the site shows one phone number everywhere.
 
 ## Citation presence
 
