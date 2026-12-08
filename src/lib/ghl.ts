@@ -1,17 +1,48 @@
 // GoHighLevel helpers shared by the API routes (server only: they use the GHL token).
 import { randomUUID } from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { SITE } from "@/content/site";
 
 const GHL = "https://services.leadconnectorhq.com";
 
 export type Media = { url: string; name: string; type: "image" | "video" };
 
+// Hostinger clears the app's environment variables on every deployment, so the settings can also live in a
+// plain KEY=value file in the hosting account's home folder, outside the deployed site (never in Git):
+//   ~/nrr-secrets.env   (or the path in NRR_SECRETS_FILE)
+// Environment variables win when both are set. The file is re-read until it is found, so no restart is needed.
+let secrets: Record<string, string> | null = null;
+function secretsFile() {
+  if (secrets) return secrets;
+  const file = process.env.NRR_SECRETS_FILE || path.join(os.homedir(), "nrr-secrets.env");
+  try {
+    const text = fs.readFileSync(file, "utf8");
+    secrets = Object.fromEntries(
+      text
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l && !l.startsWith("#") && l.includes("="))
+        .map((l) => {
+          const i = l.indexOf("=");
+          return [l.slice(0, i).trim().replace(/^export\s+/, ""), l.slice(i + 1).trim().replace(/^(["'])(.*)\1$/, "$2")];
+        }),
+    );
+    return secrets;
+  } catch {
+    return {};
+  }
+}
+
+const setting = (key: string) => process.env[key] || secretsFile()[key] || "";
+
 export const ghlEnv = () => ({
-  token: process.env.GHL_TOKEN ?? "",
-  locationId: process.env.GHL_LOCATION_ID ?? "",
-  fileFieldId: process.env.GHL_FILE_FIELD_ID ?? "",
-  pipelineId: process.env.GHL_PIPELINE_ID ?? "",
-  stageId: process.env.GHL_PIPELINE_STAGE_ID ?? "",
+  token: setting("GHL_TOKEN"),
+  locationId: setting("GHL_LOCATION_ID"),
+  fileFieldId: setting("GHL_FILE_FIELD_ID"),
+  pipelineId: setting("GHL_PIPELINE_ID"),
+  stageId: setting("GHL_PIPELINE_STAGE_ID"),
 });
 
 export async function ghl(token: string, method: string, path: string, body?: unknown) {

@@ -3,7 +3,8 @@
 // 4. copy the Cloudinary photos/videos into the contact's "Job Photos" file field,
 // 5. open an opportunity in the marketing pipeline (unless the contact already has an open one there).
 //
-// Configured with environment variables (Hostinger → Node.js app → Environment variables; locally .env.local):
+// Configured with these settings, read from environment variables or, because Hostinger clears those on every
+// deployment, from ~/nrr-secrets.env on the server (see src/lib/ghl.ts). Locally: .env.local.
 //   GHL_TOKEN              Private Integration token. Scopes: contacts.write, contacts.readonly, forms.write,
 //                          opportunities.readonly, opportunities.write
 //   GHL_LOCATION_ID        Settings → Business Profile → Location ID
