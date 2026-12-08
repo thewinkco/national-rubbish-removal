@@ -11,25 +11,13 @@
 //   GHL_PIPELINE_ID        Pipeline for new website leads (optional)
 //   GHL_PIPELINE_STAGE_ID  Stage within that pipeline (optional; defaults to the first stage)
 
-import { randomUUID } from "node:crypto";
-import { SITE } from "@/content/site";
+import { attachMedia, ghl, ghlEnv, parseMedia } from "@/lib/ghl";
 import { auE164, cleanEmail, cleanName, validateEmail, validateName, validatePhone } from "@/lib/validate";
 
 export const maxDuration = 120;
 
-const GHL = "https://services.leadconnectorhq.com";
 const TAGS = ["website-lead"];
 const OPPORTUNITY_SOURCE = "Website";
-
-const env = () => ({
-  token: process.env.GHL_TOKEN ?? "",
-  locationId: process.env.GHL_LOCATION_ID ?? "",
-  fileFieldId: process.env.GHL_FILE_FIELD_ID ?? "",
-  pipelineId: process.env.GHL_PIPELINE_ID ?? "",
-  stageId: process.env.GHL_PIPELINE_STAGE_ID ?? "",
-});
-
-type Photo = { url: string; name: string; type: "image" | "video" };
 
 const json = (status: number, body: Record<string, unknown>) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -45,21 +33,8 @@ function adChannel(a: Record<string, string>) {
   return "";
 }
 
-async function ghl(token: string, method: string, path: string, body?: unknown) {
-  const headers: Record<string, string> = { Authorization: `Bearer ${token}`, Version: "2021-07-28", Accept: "application/json" };
-  let payload: BodyInit | undefined;
-  if (body instanceof FormData) payload = body;
-  else if (body !== undefined) {
-    headers["Content-Type"] = "application/json";
-    payload = JSON.stringify(body);
-  }
-  const res = await fetch(`${GHL}${path}`, { method, headers, body: payload, signal: AbortSignal.timeout(60_000) });
-  const data = await res.json().catch(() => ({}));
-  return { ok: res.ok, status: res.status, data };
-}
-
 export async function POST(request: Request) {
-  const cfg = env();
+  const cfg = ghlEnv();
   if (!cfg.token || !cfg.locationId) return json(500, { ok: false, error: "Server not configured" });
 
   const raw = await request.text();
@@ -96,16 +71,7 @@ export async function POST(request: Request) {
     .map((s) => (s && typeof s === "object" ? String((s as { label?: unknown }).label ?? "").slice(0, 60) : ""))
     .filter(Boolean);
 
-  // Only accept media from our own Cloudinary account (stops the server fetching arbitrary URLs).
-  const cloudPrefix = `https://res.cloudinary.com/${SITE.cloudinaryCloud}/`;
-  const photos: Photo[] = (Array.isArray(input.photos) ? input.photos : [])
-    .slice(0, 6)
-    .flatMap((p) => {
-      const o = (p ?? {}) as { url?: unknown; name?: unknown; type?: unknown };
-      const url = String(o.url ?? "");
-      if (!url.startsWith(cloudPrefix)) return [];
-      return [{ url, name: String(o.name ?? "photo").slice(0, 120), type: o.type === "video" ? "video" : "image" } as Photo];
-    });
+  const photos = parseMedia(input.photos);
 
   // Ad attribution captured in the browser (UTM tags and click IDs from the landing URL).
   const attrIn = (input.attribution && typeof input.attribution === "object" ? input.attribution : {}) as Record<string, unknown>;
@@ -166,39 +132,8 @@ export async function POST(request: Request) {
   if (photos.length) lines.push("", "Photos/videos:", ...photos.map((p) => p.url));
   await ghl(cfg.token, "POST", `/contacts/${contactId}/notes`, { body: lines.join("\n") });
 
-  // 4. Attach media to the File Upload field. GHL accepts JPG/PNG/GIF/MP4 (not WebP/HEIC),
-  //    so ask Cloudinary for a JPG (or MP4) copy, capped in size.
-  let attached = 0;
-  if (cfg.fileFieldId && photos.length) {
-    const form = new FormData();
-    await Promise.all(
-      photos.map(async (p, i) => {
-        const isVideo = p.type === "video";
-        const transform = isVideo ? "f_mp4,q_auto,w_1280,c_limit" : "f_jpg,q_auto,w_2000,c_limit";
-        const ext = isVideo ? "mp4" : "jpg";
-        const url = p.url.replace("/upload/", `/upload/${transform}/`).replace(/\.[a-z0-9]+$/i, `.${ext}`);
-        try {
-          const res = await fetch(url, { signal: AbortSignal.timeout(60_000) });
-          if (!res.ok) return;
-          const buf = await res.arrayBuffer();
-          if (!buf.byteLength || buf.byteLength > 45 * 1024 * 1024) return;
-          const base = p.name.replace(/\.[^.]+$/, "") || `photo-${i + 1}`;
-          form.append(`${cfg.fileFieldId}_${randomUUID()}`, new Blob([buf], { type: isVideo ? "video/mp4" : "image/jpeg" }), `${base}.${ext}`);
-          attached++;
-        } catch {
-          // Skip media Cloudinary can't deliver; the link is still in the note.
-        }
-      }),
-    );
-    if (attached) {
-      const q = new URLSearchParams({ contactId, locationId: cfg.locationId });
-      const r = await ghl(cfg.token, "POST", `/forms/upload-custom-files?${q}`, form);
-      if (!r.ok) {
-        console.error("GHL file upload failed", r.status, JSON.stringify(r.data));
-        attached = 0;
-      }
-    }
-  }
+  // 4. Copy the photos/videos into the "Job Photos" file field.
+  const attached = await attachMedia(cfg, contactId, photos);
 
   // 5. Opportunity, skipped if the contact already has an open one in this pipeline.
   let opportunity: "created" | "existing" | null = null;

@@ -4,24 +4,15 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Camera, CircleNotch, Lock, X } from "@phosphor-icons/react/ssr";
 import { JOB_TYPES, SITE, VOLUMES, formatQuote, quoteFor, type JobType, type VolumeId } from "@/content/site";
+import { uploadToCloudinary, type UploadedMedia } from "@/lib/cloudinary";
 import { captureAttribution, sendLead } from "@/lib/lead";
 import { track } from "@/lib/track";
 import { cleanEmail, cleanName, validateEmail, validateName, validatePhone } from "@/lib/validate";
 
-type Photo = { url: string; name: string; type: "image" | "video" };
+type Photo = UploadedMedia;
 
 const SIZES = VOLUMES.filter((v) => ["single", "1", "2", "4", "8"].includes(v.id));
 export const THANK_YOU_PATH = "/get-quote/thank-you";
-
-async function uploadToCloudinary(file: File): Promise<Photo> {
-  const body = new FormData();
-  body.append("file", file);
-  body.append("upload_preset", SITE.cloudinaryPreset);
-  const res = await fetch(`https://api.cloudinary.com/v1_1/${SITE.cloudinaryCloud}/auto/upload`, { method: "POST", body });
-  const json = await res.json();
-  if (!res.ok) throw new Error(json?.error?.message || "Upload failed. Please try again.");
-  return { url: json.secure_url, name: file.name, type: json.resource_type === "video" ? "video" : "image" };
-}
 
 /**
  * One-screen lead form for paid ads: three taps and three fields. Leads go to GoHighLevel (contact, note, photos,
