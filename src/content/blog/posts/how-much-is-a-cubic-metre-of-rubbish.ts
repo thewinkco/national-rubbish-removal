@@ -13,7 +13,7 @@ export const post: BlogPost = {
   title: "How Much Is a Cubic Metre of Rubbish? Truck Size Guide",
   h1: "How Much Rubbish Fits in a Truck? A Guide to Cubic Metres",
   description: `A cubic metre of rubbish is a box 1 m wide, long and high. See what 1 to 8 m³ looks like, how it maps to a truck load, and what each size costs from ${p("1")}.`,
-  excerpt: "A cubic metre is about a stack of 10 to 12 garbage bags or a couch and a few boxes. Here is what 1 m³ to a full 8 m³ truck looks like, and what each load costs.",
+  excerpt: "A cubic metre is about 12 to 15 medium moving boxes, or 10 to 12 large garden-size bags. Here is what 1 m³ to a full 8 m³ truck looks like, and what each load costs.",
   category: "Pricing & Costs",
   primaryKeyword: "how much is a cubic metre of rubbish",
   keywords: [
@@ -34,9 +34,9 @@ export const post: BlogPost = {
     height: 810,
   },
   ogImage: img(`${slug}-og.jpg`),
-  answer: `One cubic metre (1 m³) of rubbish is a pile 1 metre wide, 1 metre long and 1 metre high. That is roughly a couch plus a few boxes, or a dozen full garbage bags. NRR's truck holds ${FULL_LOAD_M3} m³, so a quarter truck is 2 m³ and a half truck is 4 m³. Prices start at ${p("1")} for 1 m³.`,
+  answer: `One cubic metre (1 m³) of rubbish is a pile 1 metre wide, 1 metre long and 1 metre high. That is roughly 12 to 15 medium moving boxes, or 10 to 12 large garden-size bags. NRR's truck holds ${FULL_LOAD_M3} m³, so a quarter truck is 2 m³ and a half truck is 4 m³. Prices start at ${p("1")} for 1 m³.`,
   takeaways: [
-    "1 m³ is a box 1 m x 1 m x 1 m, or 1,000 litres. It is about the size of a washing machine laid on its side, with room to spare.",
+    "1 m³ is a box 1 m x 1 m x 1 m, or 1,000 litres. It is about the space three washing machines take up.",
     `NRR's truck holds ${FULL_LOAD_M3} m³. Quarter, half and three-quarter loads are 2, 4 and 6 m³.`,
     "Volume is not weight. A cubic metre of cardboard is light, but a cubic metre of bricks or concrete can weigh more than a tonne.",
     "Measure the pile as it will sit loose in the truck, not packed. Stand things on their side and break down boxes.",
@@ -50,19 +50,21 @@ export const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Rubbish is awkward and does not stack like bricks, so most loads leave gaps. As a rough guide, 1 m³ is about one three-seater couch, or a single mattress plus a few boxes, or 10 to 12 full kitchen-sized garbage bags. These are rules of thumb: a crew looking at your photos will give you a firmer number.",
+      text: "Rubbish is awkward and does not stack like bricks, so most loads leave gaps. As a rough guide, 1 m³ is about a two-seater couch, or a queen mattress plus a few boxes, or 10 to 12 full garden-size garbage bags. These are rules of thumb: a crew looking at your photos will give you a firmer number.",
     },
     {
       type: "table",
       caption: "What 1 m³ of loose household rubbish looks like",
       head: ["Common items", "Roughly how many make 1 m³"],
       rows: [
-        ["Kitchen garbage bags, full", "10 to 12 bags"],
-        ["Three-seater couch", "About 1 couch"],
+        ["Large garden-size garbage bags, full", "10 to 12 bags"],
+        ["Kitchen garbage bags (about 30 L), full", "About 30 bags"],
+        ["Two-seater couch", "About 1 couch (a three-seater is often closer to 1.5 m³)"],
         ["Mattress (queen)", "1 mattress and a few boxes"],
         ["Cardboard moving boxes", "12 to 15 medium boxes"],
-        ["Dining chairs", "6 to 8 chairs"],
-        ["Washing machine or fridge", "1 appliance plus a few other items"],
+        ["Dining chairs", "About 5 chairs, or more if they stack"],
+        ["Washing machines", "About 3 machines"],
+        ["Large fridge", "1 fridge and a box or two"],
       ],
     },
     { type: "h2", text: "How many cubic metres is a rubbish removal truck?" },
@@ -112,19 +114,19 @@ export const post: BlogPost = {
       type: "callout",
       tone: "tip",
       title: "From the crew: photos beat measurements",
-      text: "People often guess a pile is bigger than it is, or smaller. The easiest fix is a photo with something familiar in it, like a door, a garage roller door or a wheelie bin. We can see the height and depth straight away and give you a fixed price. We have learnt that things stack tighter in the truck than they look in a room, because our crew packs flat items, breaks down boxes and fills gaps.",
+      text: "People often guess a pile is bigger than it is, or smaller. The easiest fix is a photo with something familiar in it, like a door, a garage roller door or a wheelie bin. We can see the height and depth straight away and give you a fixed price. Take one photo from the front and one from the side so the depth of the pile is clear.",
     },
     { type: "h2", text: "How does a cubic metre compare with a wheelie bin or a skip?" },
     {
       type: "p",
-      text: "A standard council red-lid bin is a fraction of a cubic metre. Inner West Council, for example, offers a 120 litre standard garbage bin and a 240 litre upsize, which is 0.12 to 0.24 m³. Other councils set their own sizes, so check yours. Even the biggest bin takes about a quarter of a cubic metre.",
+      text: "A standard council red-lid bin is a fraction of a cubic metre. Inner West Council, for example, offers a 120 litre standard garbage bin and a 240 litre upsize, which is 0.12 to 0.24 m³. Other councils set their own sizes, so check yours. Even a full 240 litre bin is only about a quarter of a cubic metre.",
     },
     {
       type: "table",
       caption: "Comparing common sizes (approximate)",
       head: ["Container", "Volume", "Equivalent in NRR loads"],
       rows: [
-        ["Council red-lid bin (120 L to 240 L)", "0.12 to 0.24 m³", "About a quarter of a 1 m³ load"],
+        ["Council red-lid bin (120 L to 240 L)", "0.12 to 0.24 m³", "Up to a quarter of a 1 m³ load"],
         ["Small box trailer", "About 2 m³", "A quarter truck"],
         ["Ute with sides loaded high", "About 1 to 2 m³", "1 to 2 m³ load"],
         ["Small skip bin (about 2 to 3 m³)", "2 to 3 m³", "Quarter to three-eighths truck"],
@@ -151,7 +153,7 @@ export const post: BlogPost = {
       items: [
         "**Light and bulky:** cardboard, soft furniture, garden clippings, packaging. These fill the truck by space well before they get heavy.",
         "**Mixed household:** old furniture, mattresses, toys and general clutter. Most household jobs are priced on space alone.",
-        "**Heavy:** bricks, concrete, soil, tiles and roof sheeting. These reach the truck's weight limit before the space is full, so they are priced differently.",
+        "**Heavy:** bricks, concrete, soil and tiles. These reach the truck's weight limit before the space is full, so they are priced differently.",
       ],
     },
     {
@@ -190,7 +192,7 @@ export const post: BlogPost = {
   faqs: [
     {
       q: "How many garbage bags are in a cubic metre?",
-      a: "About 10 to 12 full kitchen-sized bags make up 1 m³. Loosely filled or bulky bags take more room, and tightly packed bags take less.",
+      a: "About 10 to 12 full garden-size bags, or around 30 full kitchen bags of about 30 litres each. These are rough guides, because bags vary in size and in how tightly they are packed.",
     },
     {
       q: "How many cubic metres is a standard skip bin?",
