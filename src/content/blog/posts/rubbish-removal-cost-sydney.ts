@@ -41,7 +41,7 @@ export const post: BlogPost = {
     { type: "h2", text: "How is rubbish removal priced in Sydney?" },
     {
       type: "p",
-      text: "Almost every Sydney rubbish removalist prices by **volume**: how much of the truck your rubbish fills. Our truck holds 8 cubic metres (m³), roughly the size of a large skip bin or a single garage packed waist-high. Quotes are usually given by the cubic metre or by fractions of a truck: quarter, half, three-quarter and full.",
+      text: "Almost every Sydney rubbish removalist prices by **volume**: how much of the truck your rubbish fills. Our truck holds 8 cubic metres (m³), roughly the size of a large skip bin or a single garage packed waist-high. Quotes are usually given by the cubic metre or by fractions of a truck: quarter, half, three-quarter and full. Not sure what a cubic metre looks like? See [how much rubbish fits in a truck](/blog/how-much-is-a-cubic-metre-of-rubbish).",
     },
     {
       type: "p",
