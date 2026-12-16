@@ -104,7 +104,7 @@ export const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Many builders use both: a skip for daily offcuts, and a crew for the heavy or bulky stage clean-ups. Our [construction site clean-up](/construction-site-clean-up) service is built around exactly that.",
+      text: "Many builders use both: a skip for daily offcuts, and a crew for the heavy or bulky stage clean-ups. Our [construction site clean-up](/construction-site-clean-up) service is built around exactly that. For a homeowner version, see our guide to [disposing of renovation waste in Sydney](/blog/how-to-dispose-of-renovation-waste-sydney).",
     },
     {
       type: "image",

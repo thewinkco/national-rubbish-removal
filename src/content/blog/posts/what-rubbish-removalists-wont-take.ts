@@ -74,7 +74,7 @@ export const post: BlogPost = {
       type: "callout",
       tone: "warning",
       title: "If in doubt, don't touch it",
-      text: "If our crew finds suspected asbestos on a job, we stop and leave it untouched. It's not worth anyone's lungs. A test is cheap compared with the cost of contaminating a whole load.",
+      text: "If our crew finds suspected asbestos on a job, we stop and leave it untouched. It's not worth anyone's lungs. A test is cheap compared with the cost of contaminating a whole load. Planning a renovation? Our [renovation waste guide](/blog/how-to-dispose-of-renovation-waste-sydney) covers testing, sorting and costs.",
     },
     {
       type: "image",
