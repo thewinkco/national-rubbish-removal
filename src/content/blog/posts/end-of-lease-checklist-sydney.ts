@@ -60,7 +60,7 @@ export const post: BlogPost = {
       type: "steps",
       items: [
         "**Four weeks out: walk every room and make a list.** Note what is moving with you, what you can sell, what you can donate and what is rubbish. Check the balcony, garage, storage cage and car space too.",
-        "**Three weeks out: sell and donate.** List good furniture online and book charity pickups early. Most charities want clean, working items and often have waiting lists.",
+        "**Three weeks out: sell and donate.** List good furniture online and book charity pickups early. Most charities want clean, working items and often have waiting lists. Our [furniture donation guide](/blog/donate-furniture-sydney) shows what they refuse.",
         "**Two weeks out: start the heavy sorting.** Box what you are keeping. Pile everything else in one spot, like a garage or a corner of the living room. One pile makes the quote easy.",
         "**One week out: get a fixed price.** Send photos to [get a quote](/contact#quote-form) or use the [price estimator](/quote-estimator). Pick a pickup day two or three days before the inspection.",
         "**Pickup day: point and walk away.** The crew lifts, loads and sweeps up. Check the bathroom, laundry and outdoor areas for anything you missed.",

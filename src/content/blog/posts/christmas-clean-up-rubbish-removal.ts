@@ -110,7 +110,7 @@ export const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Anything they will not take is better in the pickup pile than in the boot of your car for another month. When we collect, items in good condition are set aside for reuse where possible and the rest is sorted for recycling. Up to 95% of what we collect is recycled or donated. Our guide to [where your rubbish goes](/blog/where-does-rubbish-go-recycling-sydney) explains how it is sorted.",
+      text: "Anything they will not take is better in the pickup pile than in the boot of your car for another month. When we collect, items in good condition are set aside for reuse where possible and the rest is sorted for recycling. Up to 95% of what we collect is recycled or donated. Our guide to [where your rubbish goes](/blog/where-does-rubbish-go-recycling-sydney) explains how it is sorted. For more on what charities accept, see our guide to [donating furniture in Sydney](/blog/donate-furniture-sydney).",
     },
     { type: "h2", text: "What can't go in a Christmas clean up pickup?" },
     {
