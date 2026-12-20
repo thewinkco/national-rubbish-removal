@@ -101,7 +101,7 @@ export const post: BlogPost = {
       type: "callout",
       tone: "tip",
       title: "From the crew: keep the pile in one place",
-      text: "The jobs that take longest are the ones where rubbish is spread across five rooms and the backyard. If you can, move small items into one pile in the garage or carport and leave the big, heavy pieces like couches, beds and wardrobes where they are. Tell us which is which when you book. We will carry the heavy items out, and the loading is quicker, so the price is easier to pin down from a photo.",
+      text: "The jobs that take longest are the ones where rubbish is spread across five rooms and the backyard. If you can, move small items into one pile in the garage or carport and leave the big, heavy pieces like couches, beds and wardrobes where they are. Tell us which is which when you book. We will carry the heavy items out, and the loading is quicker, so the price is easier to pin down from a photo. If you are short on time, see [how same day rubbish removal works](/blog/how-does-same-day-rubbish-removal-work).",
     },
     { type: "h2", text: "Where can I donate things before Christmas?" },
     {
