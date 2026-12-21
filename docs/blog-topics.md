@@ -22,7 +22,7 @@ The blog routine takes the FIRST unticked line (`- [ ]`) on each run, writes it,
 - [x] How Much Rubbish Fits in a Truck? A Guide to Cubic Metres (how much is a cubic metre of rubbish) → /quote-estimator
 - [x] Renovation Waste Disposal in Sydney: A Homeowner's Guide (how to dispose of renovation waste sydney) → /building-materials-disposal, /construction-site-clean-up
 - [x] Where to Donate Furniture in Sydney (donate furniture sydney) → /unwanted-furniture-removal
-- [ ] Same Day Rubbish Removal in Sydney: How It Works (how does same day rubbish removal work) → /household-rubbish-removal
+- [x] Same Day Rubbish Removal in Sydney: How It Works (how does same day rubbish removal work) → /household-rubbish-removal
 - [ ] Moving House? What to Throw Out Before You Move (decluttering before moving) → /household-rubbish-removal, /end-of-lease-rubbish-removal
 - [ ] After Christmas: Boxes, Packaging and Your Tree (christmas tree disposal sydney) → /household-rubbish-removal, /green-waste-removal
 - [ ] Dumped Rubbish in Your Unit Block: Who's Responsible? (strata dumped rubbish) → /strata-rubbish-removal
