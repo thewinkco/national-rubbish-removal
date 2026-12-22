@@ -172,7 +172,7 @@ export const post: BlogPost = {
     },
     {
       q: "What do I do with furniture I cannot take to my new place?",
-      a: "Sell or donate anything in good condition, and book a pickup for the rest. Most charities want clean, working items, so keep broken or stained pieces for the rubbish load.",
+      a: "Sell or donate anything in good condition, and book a pickup for the rest. Most charities want clean, working items, so keep broken or stained pieces for the rubbish load. Our guide on [what to throw out before you move](/blog/decluttering-before-moving) has a room-by-room plan.",
     },
     {
       q: "Will the crew take the rubbish from my balcony, garage and storage cage?",
