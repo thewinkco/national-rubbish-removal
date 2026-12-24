@@ -24,7 +24,7 @@ The blog routine takes the FIRST unticked line (`- [ ]`) on each run, writes it,
 - [x] Where to Donate Furniture in Sydney (donate furniture sydney) → /unwanted-furniture-removal
 - [x] Same Day Rubbish Removal in Sydney: How It Works (how does same day rubbish removal work) → /household-rubbish-removal
 - [x] Moving House? What to Throw Out Before You Move (decluttering before moving) → /household-rubbish-removal, /end-of-lease-rubbish-removal
-- [ ] After Christmas: Boxes, Packaging and Your Tree (christmas tree disposal sydney) → /household-rubbish-removal, /green-waste-removal
+- [x] After Christmas: Boxes, Packaging and Your Tree (christmas tree disposal sydney) → /household-rubbish-removal, /green-waste-removal
 - [ ] Dumped Rubbish in Your Unit Block: Who's Responsible? (strata dumped rubbish) → /strata-rubbish-removal
 
 ## Backlog
