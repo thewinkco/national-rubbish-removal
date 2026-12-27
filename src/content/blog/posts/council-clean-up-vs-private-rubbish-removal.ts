@@ -132,7 +132,7 @@ export const post: BlogPost = {
     },
     {
       q: "Can renters book a council clean-up?",
-      a: "Usually yes, as the occupant of the property. Some councils ask the owner or strata manager to book for unit blocks, so check your council's rules.",
+      a: "Usually yes, as the occupant of the property. Some councils ask the owner or strata manager to book for unit blocks, so check your council's rules. If rubbish has been dumped in your building's common areas, see [who is responsible for dumped rubbish in a unit block](/blog/strata-dumped-rubbish).",
     },
     {
       q: "Is private rubbish removal faster than a council clean-up?",
