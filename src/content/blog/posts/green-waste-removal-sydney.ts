@@ -128,7 +128,7 @@ export const post: BlogPost = {
     { type: "h2", text: "What happens to green waste after pickup?" },
     {
       type: "p",
-      text: `Green waste is taken to a licensed facility and processed into mulch and compost, not buried. Up to ${SITE.recycleRate} of what we collect is recycled. For the full story, see [where your rubbish goes after pickup](/blog/where-does-rubbish-go-recycling-sydney).`,
+      text: `Green waste is taken to a licensed facility and processed into mulch and compost, not buried. Up to ${SITE.recycleRate} of what we collect is recycled. For the full story, see [where your rubbish goes after pickup](/blog/where-does-rubbish-go-recycling-sydney). Got a real Christmas tree to dispose of? See our [Christmas tree disposal guide](/blog/christmas-tree-disposal-sydney).`,
     },
     {
       type: "cta",

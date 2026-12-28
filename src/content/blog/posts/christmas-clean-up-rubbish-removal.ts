@@ -166,7 +166,7 @@ export const post: BlogPost = {
     },
     {
       type: "p",
-      text: "After Christmas, the boxes, packaging and the real tree become the next pile. If you clear the big items now, the post-Christmas tidy-up is a couple of recycling bins instead of another weekend.",
+      text: "After Christmas, the boxes, packaging and the real tree become the next pile (see our [after-Christmas guide to trees, boxes and packaging](/blog/christmas-tree-disposal-sydney)). If you clear the big items now, the post-Christmas tidy-up is a couple of recycling bins instead of another weekend.",
     },
     {
       type: "cta",
