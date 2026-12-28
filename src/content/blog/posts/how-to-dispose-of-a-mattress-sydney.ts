@@ -96,7 +96,7 @@ export const post: BlogPost = {
     { type: "h2", text: "How do you get a mattress out of an apartment?" },
     {
       type: "p",
-      text: "Queen and king mattresses bend, which helps on stairs, but they're awkward for one person in a lift. Book the lift if your building requires it, protect the lift walls with the building's blankets if there are any, and let your strata manager know. We handle this every week for [strata properties](/strata-rubbish-removal) across Sydney.",
+      text: "Queen and king mattresses bend, which helps on stairs, but they're awkward for one person in a lift. Book the lift if your building requires it, protect the lift walls with the building's blankets if there are any, and let your strata manager know. We handle this every week for [strata properties](/strata-rubbish-removal) across Sydney. If a mattress has been dumped in your building's car park, read [who is responsible for dumped rubbish in a unit block](/blog/strata-dumped-rubbish).",
     },
     {
       type: "image",
