@@ -28,9 +28,15 @@ The blog routine takes the FIRST unticked line (`- [ ]`) on each run, writes it,
 - [x] Dumped Rubbish in Your Unit Block: Who's Responsible? (strata dumped rubbish) → /strata-rubbish-removal
 
 ## Backlog
-- [ ] Scrap Metal in Sydney: What It's Worth and Who Takes It (what is scrap metal worth sydney) → /scrap-metal-removal
+- [x] Scrap Metal in Sydney: What It's Worth and Who Takes It (what is scrap metal worth sydney) → /scrap-metal-removal
 - [ ] Clearing a Hoarder's Home with Dignity (hoarder house clean up sydney) → /household-rubbish-removal, /deceased-estate-clearance
 - [ ] Retail Shop Strip-Out: A Tenant's Checklist (retail shop strip out checklist) → /retail-strip-out-removal
 - [ ] Warehouse Clean-Out: Pallets, Racking and Packaging (warehouse clean out checklist) → /warehouse-rubbish-removal
 - [ ] Brick and Concrete Disposal in Sydney: Costs and Options (how to dispose of bricks and concrete sydney) → /brick-and-concrete-removal
 - [ ] Old Timber Decking: Removal and Recycling (how to get rid of old timber decking) → /timber-removal
+- [ ] How to Dispose of Old Paint in Sydney (how to dispose of old paint sydney) → /household-rubbish-removal
+- [ ] How to Get Rid of an Old Couch in Sydney (how to get rid of an old couch sydney) → /unwanted-furniture-removal
+- [ ] What to Do With Old Tyres in Sydney (how to dispose of old tyres sydney) → /household-rubbish-removal
+- [ ] How to Dispose of Old Electronics and TVs in Sydney (how to dispose of old tv sydney) → /household-rubbish-removal
+- [ ] How to Remove an Old Shed or Cubby House (how to get rid of an old shed) → /household-rubbish-removal, /timber-removal
+- [ ] Cleaning Up After a Storm: Fallen Branches and Damaged Fencing (storm clean up sydney) → /green-waste-removal, /household-rubbish-removal

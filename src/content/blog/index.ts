@@ -21,12 +21,14 @@ import { post as decluttering } from "./posts/decluttering-before-moving";
 import { post as christmasTree } from "./posts/christmas-tree-disposal-sydney";
 import { post as strataDumped } from "./posts/strata-dumped-rubbish";
 
+import { post as scrapMetal } from "./posts/what-is-scrap-metal-worth-sydney";
+
 export type { BlogPost, BlogBlock } from "./types";
 export { AUTHORS } from "./authors";
 
 // To publish a post: add its file in ./posts, import it here and add it to this list (any order).
 // Then run `node scripts/blog-images.mjs` for its images and `npm run check:blog` against a build.
-const ALL: BlogPost[] = [cost, skip, wontTake, mattress, council, garage, estate, recycling, greenWaste, best, endOfLease, fridge, christmas, office, cubicMetre, renovation, donateFurniture, sameDay, decluttering, christmasTree, strataDumped];
+const ALL: BlogPost[] = [cost, skip, wontTake, mattress, council, garage, estate, recycling, greenWaste, best, endOfLease, fridge, christmas, office, cubicMetre, renovation, donateFurniture, sameDay, decluttering, christmasTree, strataDumped, scrapMetal];
 
 /** Newest first; posts dated in the future stay hidden until a rebuild on or after that date. */
 export const POSTS: BlogPost[] = ALL.filter((p) => p.published <= today()).sort(

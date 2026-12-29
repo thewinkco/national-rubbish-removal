@@ -62,7 +62,7 @@ export const post: BlogPost = {
     { type: "h3", text: "Metal" },
     {
       type: "p",
-      text: "Old BBQs, bike frames, shelving, fridges and washing machines are worth something as scrap. Metal is one of the easiest materials to recycle, and it can be recycled again and again. That's why our [scrap metal removal](/scrap-metal-removal) loads go straight to metal recyclers.",
+      text: "Old BBQs, bike frames, shelving, fridges and washing machines are worth something as scrap. Metal is one of the easiest materials to recycle, and it can be recycled again and again. That's why our [scrap metal removal](/scrap-metal-removal) loads go straight to metal recyclers. Wondering if yours is worth selling? See [what scrap metal is worth in Sydney](/blog/what-is-scrap-metal-worth-sydney).",
     },
     {
       type: "image",
