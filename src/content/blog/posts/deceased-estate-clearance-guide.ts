@@ -33,7 +33,7 @@ export const post: BlogPost = {
   body: [
     {
       type: "p",
-      text: "Clearing the home of someone you've lost is one of the hardest jobs there is. It's physical, it's emotional, and it often lands on one or two family members already dealing with everything else. This guide is the practical side, written from the many estates our crew has helped clear across Sydney. Take what's useful and go at your own pace.",
+      text: "Clearing the home of someone you've lost is one of the hardest jobs there is. It's physical, it's emotional, and it often lands on one or two family members already dealing with everything else. This guide is the practical side, written from the many estates our crew has helped clear across Sydney. Take what's useful and go at your own pace. If the home is very full, our guide to [clearing a hoarder's home with dignity](/blog/hoarder-house-clean-up-sydney) may help too.",
     },
     {
       type: "callout",
