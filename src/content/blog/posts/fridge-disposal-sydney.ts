@@ -100,7 +100,7 @@ export const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Before it goes, turn off the taps, disconnect the hoses and drain the water from the filter or drain hose into a bucket. A front loader can hold a surprising amount of water, and a leaking machine on a timber floor or in a lift is not what you want. If the machine is part of a bigger load of metal, such as an old barbecue, shelving or a bike, see our [scrap metal removal](/scrap-metal-removal) service.",
+      text: "Before it goes, turn off the taps, disconnect the hoses and drain the water from the filter or drain hose into a bucket. A front loader can hold a surprising amount of water, and a leaking machine on a timber floor or in a lift is not what you want. If the machine is part of a bigger load of metal, such as an old barbecue, shelving or a bike, see our [scrap metal removal](/scrap-metal-removal) service, or read what [scrap metal is worth in Sydney](/blog/what-is-scrap-metal-worth-sydney).",
     },
     {
       type: "callout",
