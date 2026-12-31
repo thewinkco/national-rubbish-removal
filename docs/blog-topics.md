@@ -29,7 +29,7 @@ The blog routine takes the FIRST unticked line (`- [ ]`) on each run, writes it,
 
 ## Backlog
 - [x] Scrap Metal in Sydney: What It's Worth and Who Takes It (what is scrap metal worth sydney) → /scrap-metal-removal
-- [ ] Clearing a Hoarder's Home with Dignity (hoarder house clean up sydney) → /household-rubbish-removal, /deceased-estate-clearance
+- [x] Clearing a Hoarder's Home with Dignity (hoarder house clean up sydney) → /household-rubbish-removal, /deceased-estate-clearance
 - [ ] Retail Shop Strip-Out: A Tenant's Checklist (retail shop strip out checklist) → /retail-strip-out-removal
 - [ ] Warehouse Clean-Out: Pallets, Racking and Packaging (warehouse clean out checklist) → /warehouse-rubbish-removal
 - [ ] Brick and Concrete Disposal in Sydney: Costs and Options (how to dispose of bricks and concrete sydney) → /brick-and-concrete-removal
